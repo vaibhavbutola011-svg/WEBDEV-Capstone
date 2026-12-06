@@ -1,0 +1,27 @@
+# Vercel does not read .gitignore, so the things that only exist on a development machine have to be
+# said here as well. Left to itself the CLI would upload a 231 MB embedded database, half a gigabyte of
+# screenshot output and a folder of stale palettes alongside the app — the deploy would take minutes and
+# every byte of it would be dead weight in a runtime that never opens those paths.
+#
+# What stays is only what api/index.mjs reaches for at request time: the source, the lockfile, vercel.json
+# and the client's own public assets, which vite copies into client/dist during the build.
+.data
+.backup-palette-2026-12-05
+.env
+.env.*
+!.env.example
+docs
+logs
+*.log
+npm-debug.log*
+Start Noir Atelier.cmd
+project-guide.html
+scripts
+tests
+client/dist
+
+# Not strictly needed — the platform excludes these on its own — but stating them keeps the file honest
+# about what an upload consists of.
+node_modules
+.git
+.github

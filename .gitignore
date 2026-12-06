@@ -1,0 +1,36 @@
+# Dependencies and build output
+node_modules/
+client/dist/
+
+# Local database and anything the dev stack writes at runtime
+.data/
+logs/
+*.log
+
+# Secrets. The JWT signing secret, the database URI and the app origin are read from the
+# environment by server/index.mjs and are never kept in this repository.
+.env
+.env.*
+!.env.example
+
+# Test output: screenshots, traces and the ad-hoc probes that ran against a local dev server
+tests/artifacts/
+tests/logs/
+tests/tmp/
+
+# Working scratch kept on this machine only
+.backup-palette-*/
+.DS_Store
+Thumbs.db
+
+# Personal copy, not product documentation: the LinkedIn post and the profile-README
+# entry are written for the author's own accounts and are not part of what the
+# repository publishes.
+docs/publishing/
+
+# Written by the Vercel CLI on this machine: the project pointer carries an opaque id from my own
+# team, and the CLI drops a short-lived OIDC token beside it. Neither belongs in a public
+# repository. The rules at the top of this file already cover the .env family while keeping
+# .env.example tracked, so nothing new is added here beyond these two paths.
+.vercel/
+.env.local

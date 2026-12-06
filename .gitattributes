@@ -1,0 +1,30 @@
+# Line endings and binary handling, so a clone on one machine is byte-identical to a clone on
+# another. Text normalises to LF in the repository; the working tree keeps whatever the platform
+# asked for, except the Windows launcher, which cmd.exe will not reliably run with LF-only lines.
+* text=auto
+
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+*.js    text
+*.jsx   text
+*.mjs   text
+*.css   text
+*.html  text
+*.md    text
+*.json  text
+*.yml   text
+*.svg   text
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.avif  binary
+*.gif   binary
+*.ico   binary
+*.mp4   binary
+*.webm  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
